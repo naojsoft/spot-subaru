@@ -9,7 +9,7 @@ naojsoft packages
 - g2cam
 
 """
-import pandas as pd
+from astropy.table import Table
 
 # ginga
 from ginga import GingaPlugin
@@ -57,11 +57,10 @@ class Gen2Int(GingaPlugin.GlobalPlugin):
         obj = channel.opmon.get_plugin('Targets')
 
         for filename, tgt_list in tgt_dct.items():
-            tgt_df = pd.DataFrame(columns=['Name', 'RA', 'DEC', 'Equinox',
-                                           'IsRef'],
-                                  data=tgt_list)
+            tgt_tbl = Table(rows=tgt_list,
+                            names=['Name', 'RA', 'DEC', 'Equinox', 'IsRef'])
 
-            obj.add_targets(filename, tgt_df, merge=True)
+            obj.add_targets(filename, tgt_tbl, merge=True)
 
     def start(self):
         gen2host = self.settings.get('gen2host', 'localhost')
